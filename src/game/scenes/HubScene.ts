@@ -419,10 +419,13 @@ export class HubScene extends Phaser.Scene {
     for (let i = 0; i < 5; i++) this.rect(g, p.x - 11 + i * 5, p.y - 4 + bob, 3, 5 + (i % 2) * 3, 0x0c0a0e, a)
     // Red mantle underlay
     this.rect(g, p.x - 9, p.y - 30 + bob, 18, 14, 0x4a0f0f, a)
+    this.fillPoly(g, [p.x - 15, p.y - 32 + bob, p.x - 8, p.y - 28 + bob, p.x - 13, p.y - 18 + bob], 0x18070a, a)
+    this.fillPoly(g, [p.x + 8, p.y - 28 + bob, p.x + 15, p.y - 32 + bob, p.x + 13, p.y - 18 + bob], 0x18070a, a)
     this.rect(g, p.x - 11, p.y - 32 + bob, 22, 5, 0x1a0808, a)
     // Hood
     this.rect(g, p.x - 6, p.y - 44 + bob, 12, 13, 0x0e0b10, a)
     this.rect(g, p.x - 8, p.y - 46 + bob, 16, 4, 0x16121a, a)
+    this.fillPoly(g, [p.x - 7, p.y - 46 + bob, p.x + 7, p.y - 46 + bob, p.x, p.y - 53 + bob], 0x201924, a)
     // Skull-glow eyes
     const eye = (0.75 + Math.sin(time * 5) * 0.25) * a
     this.rect(g, p.x - 3, p.y - 40 + bob, 2, 2, 0xff2a2a, eye)
@@ -431,9 +434,11 @@ export class HubScene extends Phaser.Scene {
     this.rect(g, p.x + 10, p.y - 22 + bob, 2, 12, 0x2a1010, a)
     g.lineStyle(3, 0xff3355, 0.9 * a)
     g.lineBetween(p.x + 11, p.y - 10 + bob, p.x + 30, p.y - 4 + bob)
+    g.lineBetween(p.x + 11, p.y - 12 + bob, p.x + 34, p.y - 22 + bob)
     g.lineStyle(1, 0xffb3c0, 0.9 * a)
     g.lineBetween(p.x + 11, p.y - 10 + bob, p.x + 30, p.y - 4 + bob)
-    g.fillStyle(0xff3355, 0.14 * a).fillEllipse(p.x + 22, p.y - 6 + bob, 40, 14)
+    g.lineBetween(p.x + 11, p.y - 12 + bob, p.x + 34, p.y - 22 + bob)
+    g.fillStyle(0xff3355, 0.14 * a).fillEllipse(p.x + 24, p.y - 11 + bob, 54, 20)
   }
 
 
@@ -558,20 +563,36 @@ export class HubScene extends Phaser.Scene {
           this.ground.lineBetween(p.x, p.y, p.x + HALF_W, p.y + HALF_H)
           this.ground.lineBetween(p.x, p.y, p.x - HALF_W, p.y + HALF_H)
           if (n > 0.92) this.rect(this.ground, p.x - 4, p.y + HALF_H - 1, 8, 1, 0x4c4033, 0.65)
+          if (biome === 'plaza' && Phaser.Math.Distance.Between(x, y, sentinelCore.x, sentinelCore.y) < 4.8) {
+            const shine = n > 0.5 ? 0x28516a : 0x5b4528
+            this.rect(this.ground, p.x - 15 + Math.floor(n * 9), p.y + HALF_H - 5, 22, 1, shine, 0.28)
+            if (n > 0.82) this.rect(this.ground, p.x - 5, p.y + HALF_H - 8, 10, 1, 0x8fd8ff, 0.22)
+          }
         } else if (biome === 'scorched' && n > 0.86) {
           // ember veins in the cracked stone
           this.rect(this.ground, p.x - 6 + Math.floor(n * 9), p.y + HALF_H - 3, 5, 1, 0xff5a1f, 0.55)
           this.rect(this.ground, p.x - 2 + Math.floor(n * 5), p.y + HALF_H - 2, 2, 2, 0xff8a2e, 0.4)
+          this.ground.lineStyle(1, 0x6a2415, 0.45)
+          this.ground.lineBetween(p.x - 13, p.y + HALF_H - 7, p.x - 3, p.y + HALF_H - 3)
+          this.ground.lineBetween(p.x + 2, p.y + HALF_H - 2, p.x + 12, p.y + HALF_H - 8)
         } else if (biome === 'sand' && n > 0.62 && n < 0.72) {
           // wind ripples
           this.ground.lineStyle(1, 0x2f2718, 0.5)
           this.ground.lineBetween(p.x - HALF_W * 0.5, p.y + 4, p.x + HALF_W * 0.4, p.y + 7)
+          if (n > 0.68) this.rect(this.ground, p.x - 2, p.y + HALF_H - 4, 4, 1, 0x54c8ff, 0.18)
         } else if (biome === 'darkwood' && n > 0.9) {
           // fallen red leaves
           this.rect(this.ground, p.x - 3 + Math.floor(n * 6), p.y + HALF_H - 2, 2, 1, 0x6e2a20, 0.8)
+          this.ground.lineStyle(1, 0x17100c, 0.82)
+          this.ground.lineBetween(p.x - 16, p.y + HALF_H - 8, p.x - 4, p.y + HALF_H - 3)
+          this.ground.lineBetween(p.x + 4, p.y + HALF_H - 4, p.x + 18, p.y + HALF_H - 10)
         } else if (biome === 'ashen' && n > 0.93) {
           // bone-pale flecks
           this.rect(this.ground, p.x - 2, p.y + HALF_H - 2, 2, 1, 0x8f887a, 0.55)
+          this.rect(this.ground, p.x + 7, p.y + HALF_H - 5, 5, 1, 0xcfc3a6, 0.18)
+        } else if (biome === 'hollow' && n > 0.9) {
+          this.rect(this.ground, p.x - 3, p.y + HALF_H - 3, 2, 1, 0x7ad66b, 0.32)
+          this.rect(this.ground, p.x + 4, p.y + HALF_H - 5, 3, 1, 0xff8a2e, 0.26)
         } else if (biome === 'grass' && n > 0.955) {
           this.rect(this.ground, p.x - 1, p.y + HALF_H - 1, 2, 1, 0x24452f, 1)
         }
@@ -598,6 +619,17 @@ export class HubScene extends Phaser.Scene {
     const g = this.landmarkG(sentinelCore.x, sentinelCore.y, 10)
     const s = this.iso(sentinelCore.x, sentinelCore.y)
     g.fillStyle(0x07080c, 0.42).fillEllipse(s.x, s.y + 4, 150, 72)
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI * 2) / 6
+      const px = s.x + Math.cos(a) * 74
+      const py = s.y + Math.sin(a) * 34 - 5
+      const h = 58 + (i % 2) * 18
+      g.fillStyle(0x000000, 0.3).fillEllipse(px, py + 3, 26, 10)
+      this.fillPoly(g, [px - 7, py, px + 7, py, px + 5, py - h, px, py - h - 16, px - 5, py - h], 0x0a0d12)
+      this.fillPoly(g, [px + 1, py - 4, px + 7, py, px + 5, py - h, px + 1, py - h - 11], 0x161c22, 0.9)
+      this.rect(g, px - 2, py - h + 18, 4, 8, 0xe2b45e, 0.55)
+      this.rect(g, px - 1, py - h + 31, 2, 12, 0x54c8ff, 0.32)
+    }
     g.fillStyle(0x15110d, 1).fillEllipse(s.x, s.y + 2, 106, 52)
     g.fillStyle(0x2b241d, 1).fillEllipse(s.x, s.y - 4, 92, 42)
     g.fillStyle(0x3d3329, 1).fillEllipse(s.x, s.y - 15, 68, 30)
@@ -617,8 +649,16 @@ export class HubScene extends Phaser.Scene {
     this.rect(g, s.x - 21, s.y - 108, 42, 7, 0x3a3128, 1)
     this.rect(g, s.x - 16, s.y - 118, 32, 9, 0x4a3f32, 1)
     g.lineStyle(2, 0xe2b45e, 1).strokeEllipse(s.x, s.y - 104, 38, 12).strokeEllipse(s.x, s.y - 17, 40, 14)
+    g.lineStyle(1, 0x8fd8ff, 0.45).lineBetween(s.x - 18, s.y - 101, s.x - 18, s.y - 20)
+    g.lineStyle(1, 0x8fd8ff, 0.45).lineBetween(s.x + 18, s.y - 101, s.x + 18, s.y - 20)
+    for (let i = 0; i < 5; i++) {
+      const y = s.y - 91 + i * 16
+      this.rect(g, s.x - 11, y, 22, 1, 0xe3f6ff, 0.18)
+    }
     g.fillStyle(0xe3f6ff, 0.88).fillCircle(s.x, s.y - 134, 11)
     g.fillStyle(0x8fd8ff, 0.18).fillCircle(s.x, s.y - 134, 34)
+    g.lineStyle(1, 0x54c8ff, 0.34).strokeEllipse(s.x, s.y - 134, 58, 18)
+    g.lineStyle(1, 0xe2b45e, 0.25).strokeEllipse(s.x, s.y - 134, 80, 26)
   }
 
   private drawTavern(): void {
@@ -703,11 +743,23 @@ export class HubScene extends Phaser.Scene {
     const g = this.landmarkG(templeAltar.x, templeAltar.y, 4)
     const a = this.iso(templeAltar.x, templeAltar.y)
     g.fillStyle(0x000000, 0.35).fillEllipse(a.x, a.y + 2, 90, 34)
+    g.lineStyle(2, 0x7a2b16, 0.42).strokeEllipse(a.x, a.y - 4, 116, 46)
+    g.lineStyle(1, 0xc9a24a, 0.3).strokeEllipse(a.x, a.y - 6, 92, 34)
+    for (let i = 0; i < 10; i++) {
+      const r = i / 10
+      const px = a.x - 54 + r * 108
+      const py = a.y - 5 + Math.sin(i * 1.7) * 18
+      this.rect(g, px - 2, py - 2, 4, 4, i % 2 ? 0xc9a24a : 0xff5a1f, 0.35)
+    }
     g.fillStyle(0x241c15, 1).fillEllipse(a.x, a.y - 2, 74, 28)
     g.fillStyle(0x332820, 1).fillEllipse(a.x, a.y - 8, 58, 22)
     g.lineStyle(2, 0xe2b45e, 0.5).strokeEllipse(a.x, a.y - 8, 58, 22)
+    this.rect(g, a.x - 22, a.y - 6, 44, 3, 0x1a100a, 0.72)
+    this.rect(g, a.x - 17, a.y - 13, 34, 2, 0xc9a24a, 0.38)
     this.rect(g, a.x - 12, a.y - 22, 24, 12, 0x2b211a, 1)
     g.fillStyle(0x3a2d21, 1).fillEllipse(a.x, a.y - 22, 26, 10)
+    this.rect(g, a.x - 2, a.y - 32, 4, 18, 0xc9a24a, 0.82)
+    this.rect(g, a.x - 9, a.y - 32, 18, 3, 0xc9a24a, 0.75)
     // braziers (bases only; flames animate)
     for (const b of templeBraziers) {
       const p = this.iso(b.x, b.y)
@@ -715,6 +767,7 @@ export class HubScene extends Phaser.Scene {
       bg.fillStyle(0x000000, 0.3).fillEllipse(p.x, p.y, 30, 12)
       this.rect(bg, p.x - 2, p.y - 26, 4, 26, 0x2b211a, 1)
       bg.fillStyle(0x3a2d21, 1).fillEllipse(p.x, p.y - 26, 20, 8)
+      bg.lineStyle(1, 0xc9a24a, 0.45).strokeEllipse(p.x, p.y - 26, 22, 9)
     }
   }
 
@@ -731,6 +784,8 @@ export class HubScene extends Phaser.Scene {
     // carved rings
     for (let ry = p.y - 16; ry > p.y - h + 6; ry -= 14) {
       this.rect(g, p.x - 8, ry, 16, 2, 0x1d1710, 0.8)
+      this.rect(g, p.x - 5, ry - 5, 2, 3, 0xc9a24a, 0.26)
+      this.rect(g, p.x + 4, ry - 8, 2, 4, 0x7a2b16, 0.35)
     }
     if (pillar.broken) {
       // jagged broken top
@@ -751,6 +806,7 @@ export class HubScene extends Phaser.Scene {
     const baseW = 170
     // shadow
     g.fillStyle(0x000000, 0.4).fillEllipse(p.x, p.y + 8, baseW * 1.15, 66)
+    g.fillStyle(0x05070a, 0.26).fillEllipse(p.x, p.y - 54, baseW * 1.4, 150)
     // two visible faces: lit (left) and shadow (right)
     this.fillPoly(g, [p.x - baseW / 2, p.y, p.x, p.y - height, p.x, p.y + 26], 0x5a4a30)
     this.fillPoly(g, [p.x + baseW / 2, p.y, p.x, p.y - height, p.x, p.y + 26], 0x3d3220)
@@ -763,6 +819,13 @@ export class HubScene extends Phaser.Scene {
       g.lineBetween(p.x - wv, yv + wv * 0.28, p.x, yv)
       g.lineBetween(p.x, yv, p.x + wv, yv + wv * 0.28)
     }
+    // faint lightning-charged seams in the stone.
+    g.lineStyle(1, 0x54c8ff, 0.32)
+    g.lineBetween(p.x - 18, p.y - 132, p.x - 9, p.y - 112)
+    g.lineBetween(p.x - 9, p.y - 112, p.x - 20, p.y - 91)
+    g.lineBetween(p.x + 16, p.y - 117, p.x + 5, p.y - 95)
+    g.lineBetween(p.x + 5, p.y - 95, p.x + 15, p.y - 72)
+    this.rect(g, p.x - 2, p.y - 120, 4, 4, 0x8fd8ff, 0.28)
     // dark entrance
     this.fillPoly(g, [p.x - 10, p.y + 18, p.x + 10, p.y + 18, p.x + 6, p.y - 6, p.x - 6, p.y - 6], 0x0a0806)
     g.lineStyle(2, 0xe2b45e, 0.45).strokeRect(p.x - 7, p.y - 7, 14, 2)
@@ -780,6 +843,18 @@ export class HubScene extends Phaser.Scene {
       // glyph dashes
       for (let i = 0; i < 4; i++) this.rect(og, q.x - 2, q.y - 12 - i * 8, 4, 2, 0x2a2214, 0.9)
       this.rect(og, q.x - 1, q.y - 50, 2, 4, 0x54c8ff, 0.6)
+      og.lineStyle(1, 0x8fd8ff, 0.28).lineBetween(q.x - 6, q.y - 34, q.x + 5, q.y - 22)
+      og.lineStyle(1, 0xc9a24a, 0.25).strokeEllipse(q.x, q.y - 10, 18, 8)
+    }
+    const statueSpots: Vec2[] = [{ x: pyramid.x - 3.8, y: pyramid.y - 1.8 }, { x: pyramid.x + 3.7, y: pyramid.y - 1.8 }]
+    for (const st of statueSpots) {
+      const q = this.iso(st.x, st.y)
+      const sg = this.landmarkG(st.x, st.y, 2)
+      sg.fillStyle(0x000000, 0.28).fillEllipse(q.x, q.y, 18, 7)
+      this.rect(sg, q.x - 4, q.y - 28, 8, 28, 0x3d3220, 1)
+      this.rect(sg, q.x - 5, q.y - 33, 10, 7, 0x4a3d28, 1)
+      this.rect(sg, q.x - 2, q.y - 39, 4, 6, 0x2a2214, 1)
+      this.rect(sg, q.x - 3, q.y - 24, 6, 2, 0xc9a24a, 0.35)
     }
     // crystal formations
     for (const c of crystals) {
@@ -812,9 +887,22 @@ export class HubScene extends Phaser.Scene {
     const ridgeB = { x: (b.x + d.x) / 2 + lean + 4, y: (b.y + d.y) / 2 - wallH - 26 }
     this.fillPoly(g, [a.x + lean, a.y - wallH, b.x + lean, b.y - wallH, ridgeB.x, ridgeB.y, ridgeA.x, ridgeA.y], 0x2e2417)
     this.fillPoly(g, [b.x + lean, b.y - wallH, d.x + lean, d.y - wallH, ridgeB.x, ridgeB.y], 0x201810)
+    g.lineStyle(2, 0x3c2a18, 0.78)
+    for (let i = 0; i < 4; i++) {
+      const t = 0.18 + i * 0.2
+      const rr = this.lerpPoint({ x: ridgeA.x, y: ridgeA.y }, { x: ridgeB.x, y: ridgeB.y }, t)
+      g.lineBetween(rr.x, rr.y, rr.x - 18 + i * 5, rr.y + 34)
+    }
     // chimney with a kink
     this.rect(g, ridgeB.x - 4, ridgeB.y - 14, 8, 16, 0x241c14, 1)
     this.rect(g, ridgeB.x - 2, ridgeB.y - 20, 8, 7, 0x2a2118, 1)
+    // hanging lanterns and chains in the workshop eaves.
+    for (let i = 0; i < 3; i++) {
+      const hang = this.lerpPoint({ x: ridgeA.x, y: ridgeA.y }, { x: ridgeB.x, y: ridgeB.y }, 0.25 + i * 0.23)
+      g.lineStyle(1, 0x4a3a24, 0.8).lineBetween(hang.x, hang.y + 3, hang.x + 1, hang.y + 18 + i * 3)
+      this.rect(g, hang.x - 3, hang.y + 18 + i * 3, 7, 9, i === 1 ? 0x7ad66b : 0xff8a2e, 0.76)
+      g.fillStyle(i === 1 ? 0x7ad66b : 0xff8a2e, 0.12).fillEllipse(hang.x, hang.y + 22 + i * 3, 30, 18)
+    }
     // orange bottle-glow windows
     const w1 = this.lerpPoint({ x: a.x, y: a.y }, { x: b.x, y: b.y }, 0.34)
     const w2 = this.lerpPoint({ x: b.x, y: b.y }, { x: d.x, y: d.y }, 0.5)
@@ -839,13 +927,20 @@ export class HubScene extends Phaser.Scene {
     this.rect(sg, s.x + 15, s.y - 26, 3, 26, 0x241c14, 1)
     this.rect(sg, s.x - 18, s.y - 24, 36, 3, 0x33281c, 1)
     this.rect(sg, s.x - 18, s.y - 12, 36, 3, 0x33281c, 1)
-    const bottleColors = [0xff8a2e, 0xe07a2e, 0xffb35c, 0xff8a2e, 0xd8642a]
+    this.rect(sg, s.x - 18, s.y - 1, 36, 3, 0x2a2118, 1)
+    const bottleColors = [0xff8a2e, 0xe07a2e, 0x7ad66b, 0xffb35c, 0x54c8ff, 0xd8642a, 0xb34a2d]
     for (let i = 0; i < 5; i++) {
       const bx = s.x - 14 + i * 7
       const by = i % 2 === 0 ? s.y - 24 : s.y - 12
       this.rect(sg, bx, by - 7, 4, 7, bottleColors[i], 0.9)
       this.rect(sg, bx + 1, by - 9, 2, 2, 0x2a2118, 1)
     }
+    for (let i = 0; i < 4; i++) {
+      const bx = s.x - 13 + i * 9
+      this.rect(sg, bx, s.y - 8, 3, 7, bottleColors[i + 3], 0.74)
+      this.rect(sg, bx + 1, s.y - 11, 1, 3, 0x2a2118, 1)
+    }
+    sg.fillStyle(0x7ad66b, 0.12).fillEllipse(s.x, s.y - 17, 72, 34)
   }
 
   private drawDarkwoodHouse(): void {
@@ -882,6 +977,23 @@ export class HubScene extends Phaser.Scene {
     for (let i = 0; i < 3; i++) {
       const rx = this.lerpPoint(a, b, 0.25 + i * 0.22)
       this.fillPoly(g, [rx.x, rx.y - wallH + 4, rx.x + 5, rx.y - wallH + 4, rx.x + 3, rx.y - wallH + 18 + i * 3, rx.x + 1, rx.y - wallH + 14], 0x2a241c)
+    }
+    // blood-dark ritual slash and scattered rotten stakes.
+    g.lineStyle(2, 0x5f1515, 0.62)
+    g.lineBetween(doorP.x - 22, doorP.y - 8, doorP.x + 20, doorP.y - 18)
+    g.lineBetween(doorP.x - 10, doorP.y - 20, doorP.x + 12, doorP.y - 6)
+    const stakeSpots: Vec2[] = [
+      { x: h.x - 0.6, y: h.y + 2.4 },
+      { x: h.x + h.w + 0.8, y: h.y + 2.1 },
+      { x: assassinSpot.x - 1.2, y: assassinSpot.y + 0.4 },
+      { x: assassinSpot.x + 1.1, y: assassinSpot.y - 0.7 }
+    ]
+    for (const stake of stakeSpots) {
+      const q = this.iso(stake.x, stake.y)
+      const sg = this.landmarkG(stake.x, stake.y, 1)
+      sg.fillStyle(0x000000, 0.24).fillEllipse(q.x, q.y, 14, 5)
+      this.fillPoly(sg, [q.x - 3, q.y, q.x + 3, q.y, q.x + 2, q.y - 27, q.x, q.y - 34, q.x - 2, q.y - 27], 0x120d09)
+      this.rect(sg, q.x - 1, q.y - 22, 2, 6, 0x6e2a20, 0.42)
     }
     // skull piles nearby
     for (const pile of skullPiles) {
@@ -927,18 +1039,22 @@ export class HubScene extends Phaser.Scene {
   /** Shared robe silhouette: shadow, skirt, torso, hood. Returns bob offset. */
   private robeBase(g: Phaser.GameObjects.Graphics, time: number, phase: number, robe: number, trim: number): number {
     const bob = Math.round(Math.sin(time * 1.6 + phase) * 1.5)
-    g.fillStyle(0x000000, 0.42).fillEllipse(0, 0, 30, 11)
+    g.fillStyle(0x000000, 0.44).fillEllipse(0, 0, 34, 12)
     // skirt (wide) → torso (narrow)
     this.rect(g, -10, -16 + bob, 20, 16, robe, 1)
+    for (let i = 0; i < 5; i++) this.rect(g, -10 + i * 5, -3 + bob, 3, 4 + (i % 2) * 3, this.shade(robe, -5), 0.9)
     this.rect(g, -8, -30 + bob, 16, 15, this.shade(robe, 8), 1)
     // shoulder mantle
     this.rect(g, -11, -32 + bob, 22, 5, this.shade(robe, 14), 1)
+    this.rect(g, -13, -31 + bob, 4, 4, trim, 0.6)
+    this.rect(g, 9, -31 + bob, 4, 4, trim, 0.6)
     // hood
     this.rect(g, -6, -42 + bob, 12, 12, this.shade(robe, 4), 1)
     this.rect(g, -7, -44 + bob, 14, 4, this.shade(robe, 12), 1)
     // trim lines
     this.rect(g, -10, -16 + bob, 20, 2, trim, 0.85)
     this.rect(g, -8, -30 + bob, 16, 1, trim, 0.6)
+    this.rect(g, -1, -29 + bob, 2, 26, trim, 0.42)
     return bob
   }
 
@@ -965,6 +1081,9 @@ export class HubScene extends Phaser.Scene {
     g.clear()
     g.setAlpha(this.keeperAlpha('skills'))
     const bob = this.robeBase(g, time, 1.3, 0x1c1510, 0xc9a24a)
+    this.fillPoly(g, [-15, -34 + bob, -8, -31 + bob, -15, -25 + bob], 0x6a4a22, 0.88)
+    this.fillPoly(g, [8, -31 + bob, 15, -34 + bob, 15, -25 + bob], 0x6a4a22, 0.88)
+    this.rect(g, -6, -29 + bob, 12, 2, 0xe2b45e, 0.75)
     // gold belt sash
     this.rect(g, -8, -22 + bob, 16, 3, 0xc9a24a, 0.9)
     // the face is FIRE (per the identity sheet)
@@ -973,6 +1092,7 @@ export class HubScene extends Phaser.Scene {
     this.rect(g, -4, -41 + bob, 8, 9, 0xff5a1f, 0.95)
     this.rect(g, -3, -44 - flick + bob, 6, 6, 0xffa03d, 0.95)
     this.rect(g, -1, -47 - flick2 + bob, 3, 4, 0xffd98a, 0.95)
+    g.fillStyle(0xff5a1f, 0.16).fillEllipse(0, -39 + bob, 26, 24)
     // trident staff (right hand)
     this.rect(g, 11, -46 + bob, 2, 46, 0x4a3a24, 1)
     this.rect(g, 8, -50 + bob, 8, 2, 0xc9a24a, 1)
@@ -982,6 +1102,7 @@ export class HubScene extends Phaser.Scene {
     // flame in the open left palm
     this.rect(g, -15, -26 - flick + bob, 5, 6, 0xff8a2e, 0.9)
     this.rect(g, -14, -29 - flick + bob, 3, 4, 0xffd98a, 0.9)
+    g.fillStyle(0xff5a1f, 0.14).fillEllipse(-13, -25 + bob, 28, 20)
     if (Math.random() < 0.12) this.spawnParticle(mages.skills.x, mages.skills.y, 0xffb45c, { z: 44, dz: 22, size: 2 })
   }
 
@@ -992,6 +1113,8 @@ export class HubScene extends Phaser.Scene {
     // spiked gold pauldrons
     this.fillPoly(g, [-13, -32 + bob, -8, -32 + bob, -12, -38 + bob], 0xc9a24a)
     this.fillPoly(g, [8, -32 + bob, 13, -32 + bob, 12, -38 + bob], 0xc9a24a)
+    this.rect(g, -7, -29 + bob, 14, 1, 0x8fd8ff, 0.65)
+    this.rect(g, -6, -12 + bob, 12, 1, 0x54c8ff, 0.35)
     // rope belt
     this.rect(g, -8, -21 + bob, 16, 2, 0x8a6a3a, 0.9)
     // void face
@@ -1007,7 +1130,10 @@ export class HubScene extends Phaser.Scene {
       g.lineStyle(1, 0xa8e4ff, 0.9)
       g.lineBetween(12, -62 + bob, 17, -66 + bob)
       g.lineBetween(9, -58 + bob, 5, -63 + bob)
+      g.lineBetween(1, -29 + bob, 8, -20 + bob)
+      g.lineBetween(-3, -17 + bob, 5, -8 + bob)
     }
+    g.fillStyle(0x54c8ff, 0.12).fillEllipse(12, -56 + bob, 30, 26)
     if (Math.random() < 0.08) this.spawnParticle(mages.experience.x, mages.experience.y, 0x8fd8ff, { z: 54, dz: 18, size: 2 })
   }
 
@@ -1029,6 +1155,9 @@ export class HubScene extends Phaser.Scene {
     this.rect(g, -15, -24 + bob, 5, 6, 0xff4a3a, pulse)
     this.rect(g, -14, -26 + bob, 3, 2, 0x2a2118, 1)
     g.fillStyle(0xff4a3a, 0.12 * pulse).fillEllipse(-12, -21 + bob, 22, 14)
+    this.rect(g, 12, -25 + bob, 5, 7, 0x7ad66b, 0.78)
+    this.rect(g, 13, -28 + bob, 3, 3, 0x2a2118, 1)
+    g.fillStyle(0x7ad66b, 0.1 + pulse * 0.04).fillEllipse(14, -22 + bob, 24, 16)
   }
 
   private drawAssassin(g: Phaser.GameObjects.Graphics, time: number): void {
@@ -1040,12 +1169,15 @@ export class HubScene extends Phaser.Scene {
     g.fillStyle(0x000000, 0.4).fillEllipse(0, 0, 28, 10)
     // tattered cloak: jagged hem
     this.rect(g, -9, -15 + bob, 18, 12, 0x0c0a0e, 1)
-    for (let i = 0; i < 4; i++) this.rect(g, -9 + i * 5, -4 + bob, 3, 4 + (i % 2) * 3, 0x0c0a0e, 1)
+    for (let i = 0; i < 5; i++) this.rect(g, -10 + i * 5, -4 + bob, 3, 4 + (i % 2) * 4, 0x0c0a0e, 1)
     this.rect(g, -7, -28 + bob, 14, 14, 0x110e13, 1)
+    this.fillPoly(g, [-14, -30 + bob, -7, -28 + bob, -12, -21 + bob], 0x17121a)
+    this.fillPoly(g, [7, -28 + bob, 14, -30 + bob, 12, -21 + bob], 0x17121a)
     this.rect(g, -9, -30 + bob, 18, 4, 0x16121a, 1)
     // hood
     this.rect(g, -5, -39 + bob, 10, 11, 0x0e0b10, 1)
     this.rect(g, -6, -41 + bob, 12, 4, 0x16121a, 1)
+    this.fillPoly(g, [-6, -41 + bob, 6, -41 + bob, 0, -47 + bob], 0x1c1720)
     // burning red eyes
     const eye = 0.7 + Math.sin(time * 4.4) * 0.3
     this.rect(g, -3, -36 + bob, 2, 2, 0xff2a2a, eye)
@@ -1053,7 +1185,9 @@ export class HubScene extends Phaser.Scene {
     // red-energy dagger held low
     this.rect(g, 9, -18 + bob, 2, 9, 0x2a2430, 1)
     this.rect(g, 10, -24 + bob, 1, 7, 0xff3a3a, 0.95)
-    g.fillStyle(0xff3a3a, 0.1 + eye * 0.06).fillEllipse(10, -20 + bob, 16, 12)
+    g.lineStyle(2, 0xff3355, 0.8).lineBetween(10, -24 + bob, 23, -30 + bob)
+    g.lineStyle(1, 0xffc0cc, 0.72).lineBetween(10, -24 + bob, 23, -30 + bob)
+    g.fillStyle(0xff3a3a, 0.1 + eye * 0.06).fillEllipse(13, -23 + bob, 30, 16)
   }
 
   private drawInnkeeper(g: Phaser.GameObjects.Graphics, time: number): void {
@@ -1143,14 +1277,27 @@ export class HubScene extends Phaser.Scene {
     const core = this.iso(sentinelCore.x, sentinelCore.y)
     this.lightG.fillStyle(0x54c8ff, 0.15 + Math.sin(time * 2.2) * 0.04).fillEllipse(core.x, core.y, 210, 98)
     this.lightG.fillStyle(0xa8e4ff, 0.055).fillEllipse(core.x, core.y - 88, 98, 170)
+    const corePulse = 0.5 + Math.sin(time * 2.8) * 0.5
+    this.lightG.lineStyle(2, 0x54c8ff, 0.2 + corePulse * 0.18).strokeEllipse(core.x, core.y - 4, 172 + corePulse * 18, 80 + corePulse * 8)
+    this.lightG.lineStyle(1, 0xe2b45e, 0.16).strokeEllipse(core.x, core.y - 104, 72 + corePulse * 8, 22 + corePulse * 3)
+    for (let i = 0; i < 3; i++) {
+      const x = core.x - 10 + i * 10 + Math.sin(time * 1.8 + i) * 2
+      this.lightG.lineStyle(1, 0xe3f6ff, 0.3 + corePulse * 0.16).lineBetween(x, core.y - 116, x + Math.sin(time + i) * 5, core.y - 18)
+    }
     if (Math.random() < 0.3) {
       this.spawnParticle(sentinelCore.x + (Math.random() - 0.5) * 2.2, sentinelCore.y + (Math.random() - 0.5) * 2.2, 0x8fd8ff, { z: 60, dz: 24, size: 2 })
     }
 
     // temple embers
     if (Math.random() < 0.25) this.spawnParticle(templeAltar.x + (Math.random() - 0.5), templeAltar.y + (Math.random() - 0.5), 0xff8a2e, { z: 26, dz: 30, size: 2 })
+    const altar = this.iso(templeAltar.x, templeAltar.y)
+    this.lightG.fillStyle(0xff5a1f, 0.08 + Math.sin(time * 3.4) * 0.025).fillEllipse(altar.x, altar.y - 18, 210, 82)
+    this.lightG.lineStyle(1, 0xc9a24a, 0.22).strokeEllipse(altar.x, altar.y - 6, 126, 48)
     // hollow chimney smoke
     if (Math.random() < 0.07) this.spawnParticle(alchemistCabin.x + 3.4, alchemistCabin.y + 0.6, 0x67616a, { z: 84, dz: 15, size: 5, smoke: true })
+    const lab = this.iso(cauldron.x, cauldron.y)
+    this.lightG.fillStyle(0x7ad66b, 0.055 + Math.sin(time * 2.1) * 0.018).fillEllipse(lab.x, lab.y - 16, 96, 42)
+    this.lightG.fillStyle(0xff8a2e, 0.06).fillEllipse(lab.x - 20, lab.y - 28, 150, 66)
     // desert dust drifting sideways
     const sandZone = zones.find((z) => z.biome === 'sand')!
     if (Math.random() < 0.1) {
@@ -1158,6 +1305,8 @@ export class HubScene extends Phaser.Scene {
     }
     // darkwood: cold breath of the forest + red leaves spiralling down
     if (Math.random() < 0.05) this.spawnParticle(assassinSpot.x + (Math.random() - 0.5) * 3, assassinSpot.y + (Math.random() - 0.5) * 3, 0x3a4a52, { z: 10, dz: 8, size: 3, smoke: true })
+    const assassinAura = this.iso(assassinSpot.x, assassinSpot.y)
+    this.lightG.fillStyle(0xff2a2a, 0.035 + Math.sin(time * 2.8) * 0.012).fillEllipse(assassinAura.x, assassinAura.y - 16, 118, 44)
     const darkwoodZone = zones.find((z) => z.biome === 'darkwood')!
     if (Math.random() < 0.14) {
       const a = Math.random() * Math.PI * 2
@@ -1234,9 +1383,13 @@ export class HubScene extends Phaser.Scene {
       const ny = tipY - 230 + ((230 - 6) * i) / seg
       this.particlesG.lineBetween(lx, ly, nx, ny)
       if (i === 3) this.particlesG.lineBetween(nx, ny, nx + 26, ny + 18) // branch
+      if (i === 4) this.particlesG.lineBetween(nx, ny, nx - 34, ny + 12)
       lx = nx
       ly = ny
     }
+    this.particlesG.lineStyle(1, 0x8fd8ff, 0.55 * (1 - age / 0.22))
+    this.particlesG.lineBetween(p.x - 26, tipY + 22, p.x - 5, tipY + 4)
+    this.particlesG.lineBetween(p.x + 28, tipY + 18, p.x + 7, tipY + 2)
     this.lightG.fillStyle(0xa8e4ff, 0.4 * (1 - age / 0.22)).fillCircle(p.x, tipY + 6, 22)
   }
 
@@ -1258,6 +1411,11 @@ export class HubScene extends Phaser.Scene {
       this.fogG.fillStyle(0x6d7f92, 0.05)
       this.fogG.fillEllipse(p.x, p.y - 10, 200, 52)
     }
+    for (let i = 0; i < 3; i++) {
+      const p = this.iso(dw.cx - 6 + i * 4.5 + Math.sin(time * 0.12 + i) * 2, dw.cy + 2 + i * 0.8)
+      this.fogG.fillStyle(0x1a2228, 0.09)
+      this.fogG.fillEllipse(p.x, p.y - 18, 260, 70)
+    }
     // desert heat-dust shimmer
     const sd = zones.find((z) => z.biome === 'sand')!
     for (let i = 0; i < 3; i++) {
@@ -1265,6 +1423,12 @@ export class HubScene extends Phaser.Scene {
       const p = this.iso(x, sd.cy + 3 + (i % 2) * 2.4)
       this.fogG.fillStyle(0xb09a6a, 0.03)
       this.fogG.fillEllipse(p.x, p.y - 8, 220, 40)
+    }
+    const hollow = zones.find((z) => z.biome === 'hollow')!
+    for (let i = 0; i < 3; i++) {
+      const p = this.iso(hollow.cx - 2 + i * 2.8 + Math.sin(time * 0.18 + i) * 1.5, hollow.cy + 1.5 + (i % 2) * 2)
+      this.fogG.fillStyle(i === 1 ? 0x7ad66b : 0xe07a2e, 0.026)
+      this.fogG.fillEllipse(p.x, p.y - 24, 160, 48)
     }
   }
 
@@ -1327,6 +1491,9 @@ export class HubScene extends Phaser.Scene {
       g.lineStyle(2, 0x0e0a06, 1)
       g.lineBetween(p.x - 13 + sway * 0.4, p.y - 44, p.x - 18 + sway * 0.4, p.y - 54)
       g.lineBetween(p.x + 12 + sway * 0.6, p.y - 50, p.x + 17 + sway * 0.6, p.y - 60)
+      g.lineBetween(p.x - 2, p.y - 38, p.x - 25 + sway * 0.3, p.y - 35)
+      g.lineBetween(p.x + 3, p.y - 31, p.x + 23 + sway * 0.5, p.y - 40)
+      this.rect(g, p.x - 2, p.y - 37, 2, 6, 0x31100d, 0.7)
       return
     }
     g.fillStyle(0x000000, 0.34).fillEllipse(p.x, p.y, 32, 12)
