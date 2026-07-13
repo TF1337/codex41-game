@@ -119,6 +119,44 @@ a {
   pointer-events: auto;
 }
 
+.objective-hud {
+  pointer-events: auto;
+  align-self: flex-start;
+  min-width: min(360px, 36vw);
+  padding: 9px 13px 10px;
+  color: var(--ink);
+  background: rgba(11, 11, 16, 0.72);
+  border: 1px solid var(--blue-soft);
+  border-radius: 8px;
+  box-shadow: 0 0 28px rgba(84, 200, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.objective-hud span,
+.objective-hud em {
+  display: block;
+  color: var(--muted);
+  font: 700 9px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.objective-hud b {
+  display: block;
+  margin-top: 3px;
+  color: #dff7ff;
+  font: 700 14px/1.1 var(--serif);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.objective-hud em {
+  margin-top: 5px;
+  color: var(--blue);
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
 .chipbtn {
   padding: 9px 13px;
   color: var(--ink);
@@ -603,6 +641,7 @@ a {
   .brand b { font-size: 13px; }
   .brand span { font-size: 8.5px; }
   .hud-top {
+    flex-wrap: wrap;
     padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 10px
       calc(10px + env(safe-area-inset-left));
     gap: 8px;
@@ -610,6 +649,15 @@ a {
   .hud-buttons { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .chipbtn { padding: 10px 12px; font-size: 10px; min-height: 40px; }
   .ember-hud { padding: 8px 10px; min-height: 40px; }
+  .objective-hud {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+  .objective-hud b { font-size: 12px; }
+  .objective-hud em { display: none; }
 
   .overlay { padding: 0; }
   .panel {

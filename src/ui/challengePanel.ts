@@ -7,7 +7,7 @@ import type { SectionId } from '../game/data/sections'
 import { sections } from '../game/data/sections'
 import { drawChallenges, getQuestionsForBiome, isAccepted, shuffledLines, tracks, type Challenge } from '../game/data/curriculum'
 import { assassinNpc, npcs, type Npc } from '../game/data/npcs'
-import type { BiomeId, NgLevel } from '../game/data/biomes'
+import { BIOME_IDS, type BiomeId, type NgLevel } from '../game/data/biomes'
 import { progression } from '../game/state/progression'
 
 
@@ -316,6 +316,8 @@ export class ChallengeFlow {
   private renderClear(): void {
     this.fled = false;
     const summary = progression.clearRun();
+    const stats = progression.stats();
+    const restored = BIOME_IDS.filter((id) => stats.cleared.includes(id)).length;
     const nextUnlocked = this.nextUnlockLine();
 
     this.host.content.innerHTML =
@@ -324,6 +326,7 @@ export class ChallengeFlow {
       `<p class="npc-line">“${esc(this.npc.cleared)}”</p>` +
       `<div class="clear-stats">` +
       `<div><span>Earned</span><b>+${summary.banked} 🔥</b></div>` +
+      `<div><span>Core restored</span><b>${restored} / ${BIOME_IDS.length}</b></div>` +
       `</div>` +
       (nextUnlocked ? `<p class="unlock-note">${nextUnlocked}</p>` : "") +
       `<button class="btn-primary" id="chOut" type="button">Walk the town</button>` +
@@ -568,4 +571,3 @@ export class AssassinGateFlow {
     return el
   }
 }
-

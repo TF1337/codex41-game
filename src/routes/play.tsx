@@ -50,6 +50,10 @@ function PlayPage() {
           <b>CODEX41</b>
           <span>// a Kotlin learning town</span>
         </div>
+        <div className="objective-hud" id="objectiveHud" aria-live="polite">
+          <span>Sentinel Core</span>
+          <b>0/5 restored</b>
+        </div>
         <nav className="hud-buttons" aria-label="Quick actions">
           <div className="ember-hud" id="emberHud" aria-label="Total embers">
             🔥 <b>0</b>

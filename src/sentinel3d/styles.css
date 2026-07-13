@@ -1,0 +1,168 @@
+.sentinel-prototype {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #05070a;
+  color: #efe6d4;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.sentinel-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.sentinel-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 44%, transparent 45%, rgba(0, 0, 0, 0.56) 100%),
+    linear-gradient(180deg, rgba(3, 6, 10, 0.36), transparent 26%, transparent 68%, rgba(0, 0, 0, 0.42));
+}
+
+.sentinel-toolbar {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 16px
+    calc(18px + env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.sentinel-title,
+.sentinel-link,
+.sentinel-panel {
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+.sentinel-title {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+
+.sentinel-title span {
+  display: block;
+  color: #e2b45e;
+  font: 700 10px ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sentinel-title b {
+  display: block;
+  margin-top: 4px;
+  color: #fff2d8;
+  font: 700 18px/1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sentinel-link {
+  min-height: 38px;
+  padding: 11px 14px;
+  color: #fff2d8;
+  background: rgba(7, 9, 12, 0.72);
+  border: 1px solid rgba(226, 180, 94, 0.36);
+  border-radius: 6px;
+  font: 700 10px ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.sentinel-link:hover,
+.sentinel-link:focus-visible {
+  color: #e2b45e;
+  border-color: #e2b45e;
+  outline: none;
+}
+
+.sentinel-panel {
+  position: fixed;
+  z-index: 4;
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  width: min(330px, calc(100vw - 36px));
+  padding: 14px;
+  background: rgba(8, 10, 14, 0.78);
+  border: 1px solid rgba(226, 180, 94, 0.28);
+  border-radius: 8px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+}
+
+.sentinel-panel-label {
+  margin: 0 0 8px;
+  color: #9fb8c8;
+  font: 700 10px ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sentinel-panel-label:not(:first-child) {
+  margin-top: 14px;
+}
+
+.sentinel-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sentinel-segmented + .sentinel-panel-label + .sentinel-segmented {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sentinel-segmented button {
+  min-height: 36px;
+  padding: 8px 10px;
+  color: #cfc8bc;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  cursor: pointer;
+  font: 700 10px ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sentinel-segmented button.active {
+  color: #071018;
+  background: linear-gradient(90deg, #8fd8ff, #e2b45e);
+  border-color: transparent;
+}
+
+.sentinel-segmented button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+@media (max-width: 720px) {
+  .sentinel-toolbar {
+    align-items: stretch;
+    padding-bottom: 10px;
+  }
+
+  .sentinel-title b {
+    font-size: 14px;
+  }
+
+  .sentinel-link {
+    padding-inline: 10px;
+  }
+
+  .sentinel-panel {
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: calc(12px + env(safe-area-inset-left));
+    width: auto;
+  }
+}

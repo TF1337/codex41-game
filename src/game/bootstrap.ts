@@ -8,7 +8,7 @@ import { progression } from './state/progression'
 import { ChallengeFlow, AssassinGateFlow, renderLocked } from '../ui/challengePanel'
 import { renderHelp, renderTavern } from '../ui/tavern'
 import { mountCodexOverlay } from '../ui/codexOverlay'
-import { isBiome, type BiomeId, type NgLevel } from './data/biomes'
+import { BIOME_IDS, isBiome, type BiomeId, type NgLevel } from './data/biomes'
 import { getQuestionsForBiome } from './data/curriculum'
 
 
@@ -51,6 +51,7 @@ export function startCodex41(): () => void {
   const hint = $<HTMLDivElement>('hint')
   const introControls = $<HTMLDivElement>('introControls')
   const emberHud = $<HTMLDivElement>('emberHud')
+  const objectiveHud = $<HTMLDivElement>('objectiveHud')
 
   let loadTarget: SectionId | null = null
   let loadFrame = 0
@@ -272,6 +273,21 @@ export function startCodex41(): () => void {
   function refreshHud(): void {
     const stats = progression.stats()
     emberHud.innerHTML = `🔥 <b>${stats.embersBanked}</b><span class="hud-cleared">${stats.cleared.length}/5 ✓</span>`
+    const restored = BIOME_IDS.filter((id) => stats.cleared.includes(id)).length
+    const next = BIOME_IDS.find((id) => progression.statusOf(id) === 'unlocked' && !stats.cleared.includes(id))
+
+    const label = document.createElement('span')
+    label.textContent = 'Sentinel Core'
+    const value = document.createElement('b')
+    value.textContent = `${restored}/${BIOME_IDS.length} restored`
+    const note = document.createElement('em')
+    note.textContent = next
+      ? `Next: ${sections[next].place}`
+      : progression.hasNgAscensionOffer()
+        ? `Ascension available at ${sections.about.place}`
+        : 'All current trials restored'
+
+    objectiveHud.replaceChildren(label, value, note)
   }
 
   buildMenu()

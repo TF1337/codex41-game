@@ -462,6 +462,10 @@ export class HubScene extends Phaser.Scene {
     return hit ? hit.p : sentinelCore.door
   }
 
+  private restoredCoreCount(): number {
+    return progression.stats().cleared.filter((id): id is BiomeId => isBiome(id)).length
+  }
+
   private buildBlocked(): void {
     this.blockedCircles = [
       { x: sentinelCore.x, y: sentinelCore.y, r: 1.45 },
@@ -1275,11 +1279,13 @@ export class HubScene extends Phaser.Scene {
     const tv = this.iso(tavern.door.x, tavern.door.y)
     this.lightG.fillStyle(0xffb35c, 0.1).fillEllipse(tv.x, tv.y - 8, 100, 46)
     const core = this.iso(sentinelCore.x, sentinelCore.y)
-    this.lightG.fillStyle(0x54c8ff, 0.15 + Math.sin(time * 2.2) * 0.04).fillEllipse(core.x, core.y, 210, 98)
-    this.lightG.fillStyle(0xa8e4ff, 0.055).fillEllipse(core.x, core.y - 88, 98, 170)
+    const restored = this.restoredCoreCount()
+    const restoreRatio = restored / 5
+    this.lightG.fillStyle(0x54c8ff, 0.1 + restoreRatio * 0.08 + Math.sin(time * 2.2) * 0.04).fillEllipse(core.x, core.y, 210, 98)
+    this.lightG.fillStyle(0xa8e4ff, 0.035 + restoreRatio * 0.04).fillEllipse(core.x, core.y - 88, 98, 170)
     const corePulse = 0.5 + Math.sin(time * 2.8) * 0.5
-    this.lightG.lineStyle(2, 0x54c8ff, 0.2 + corePulse * 0.18).strokeEllipse(core.x, core.y - 4, 172 + corePulse * 18, 80 + corePulse * 8)
-    this.lightG.lineStyle(1, 0xe2b45e, 0.16).strokeEllipse(core.x, core.y - 104, 72 + corePulse * 8, 22 + corePulse * 3)
+    this.lightG.lineStyle(2, 0x54c8ff, 0.12 + restoreRatio * 0.14 + corePulse * 0.14).strokeEllipse(core.x, core.y - 4, 172 + corePulse * 18, 80 + corePulse * 8)
+    this.lightG.lineStyle(1, 0xe2b45e, 0.1 + restoreRatio * 0.1).strokeEllipse(core.x, core.y - 104, 72 + corePulse * 8, 22 + corePulse * 3)
     for (let i = 0; i < 3; i++) {
       const x = core.x - 10 + i * 10 + Math.sin(time * 1.8 + i) * 2
       this.lightG.lineStyle(1, 0xe3f6ff, 0.3 + corePulse * 0.16).lineBetween(x, core.y - 116, x + Math.sin(time + i) * 5, core.y - 18)
@@ -1319,11 +1325,16 @@ export class HubScene extends Phaser.Scene {
       const rr = plaza.r + 2 + Math.random() * 4
       this.particles.push({ wx: plaza.x + Math.cos(a) * rr, wy: plaza.y + Math.sin(a) * rr, z: 6 + Math.random() * 10, dx: (Math.random() - 0.5) * 0.8, dz: 3 + Math.random() * 4, life: 1, color: 0xd8f08a, size: 2, smoke: true })
     }
-    // rotating runes around the Sentinel Core
-    for (let i = 0; i < 4; i++) {
-      const a = time * 0.5 + (i * Math.PI) / 2
-      const rp = this.iso(sentinelCore.x + Math.cos(a) * 2.2, sentinelCore.y + Math.sin(a) * 2.2)
-      this.rect(this.lightG, rp.x - 2, rp.y - 30 - Math.sin(time * 1.8 + i) * 4, 4, 4, 0x8fd8ff, 0.35)
+    // five restoration sockets around the Sentinel Core
+    for (let i = 0; i < 5; i++) {
+      const active = i < restored
+      const a = -Math.PI / 2 + time * 0.12 + (i * Math.PI * 2) / 5
+      const rp = this.iso(sentinelCore.x + Math.cos(a) * 2.65, sentinelCore.y + Math.sin(a) * 2.65)
+      const bob = Math.sin(time * 1.8 + i) * 4
+      const color = active ? 0x8fd8ff : 0x344758
+      const alpha = active ? 0.42 + Math.sin(time * 3 + i) * 0.1 : 0.16
+      this.rect(this.lightG, rp.x - 3, rp.y - 31 - bob, 6, 6, color, alpha)
+      if (active) this.lightG.fillStyle(0x8fd8ff, 0.09).fillEllipse(rp.x, rp.y - 28 - bob, 34, 20)
     }
 
     this.updateRaven(time)
